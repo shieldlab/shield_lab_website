@@ -50,4 +50,7 @@
   .shield-agenda-garden picture{padding-right:8px}
   .shield-agenda-garden figcaption{padding-bottom:12px}
 }
-.shield-agenda .shield-agenda-sr-only{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
+/* Research vision is editable page text, separate from the artwork. */
+.shield-agenda .shield-agenda-vision{margin:0 0 clamp(12px,1.6vw,18px)}
+.shield-agenda .shield-agenda-vision h2{margin:0 0 6px;font-family:"Times New Roman",Times,serif;font-size:clamp(1.38rem,2.05vw,1.78rem);line-height:1.13;letter-spacing:normal;text-transform:none;color:#401d2b}
+.shield-agenda .shield-agenda-vision p{max-width:88ch;margin:0;color:var(--agenda-quiet);font-size:clamp(.95rem,1.35vw,1.04rem);line-height:1.5}
