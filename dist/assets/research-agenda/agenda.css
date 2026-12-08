@@ -53,4 +53,94 @@
 /* Research vision is editable page text, separate from the artwork. */
 .shield-agenda .shield-agenda-vision{margin:0 0 clamp(12px,1.6vw,18px)}
 .shield-agenda .shield-agenda-vision h2{margin:0 0 6px;font-family:"Times New Roman",Times,serif;font-size:clamp(1.38rem,2.05vw,1.78rem);line-height:1.13;letter-spacing:normal;text-transform:none;color:#401d2b}
-.shield-agenda .shield-agenda-vision p{max-width:88ch;margin:0;color:var(--agenda-quiet);font-size:clamp(.95rem,1.35vw,1.04rem);line-height:1.5}
+.shield-agenda .shield-agenda-vision p{max-width:none;margin:0;color:var(--agenda-quiet);font-size:clamp(.95rem,1.35vw,1.04rem);line-height:1.5}
+
+/* Align the Research title and caption rows without changing content or artwork. */
+.research-page > .page-intro:has(> #research-page-title) {
+  box-sizing: border-box;
+  width: min(100%, 1120px);
+  max-width: none;
+  margin-inline: auto;
+  padding-inline: clamp(14px, 2vw, 26px);
+  padding-block-end: clamp(12px, 1.5vw, 20px);
+}
+.research-page > .page-intro > #research-page-title {
+  margin-block: 0;
+}
+.shield-agenda .shield-agenda-panel figcaption {
+  text-align: left;
+}
+@media (min-width: 721px) {
+  /* Size the artwork, heading and body rows independently. Wrapped titles
+     expand the shared heading row instead of pushing only one caption down. */
+  .shield-agenda .shield-agenda-panels {
+    grid-template-rows: auto auto 1fr;
+    row-gap: 0;
+  }
+  .shield-agenda .shield-agenda-panel {
+    display: grid;
+    grid-row: 1 / span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .shield-agenda .shield-agenda-panel figcaption {
+    display: grid;
+    grid-row: 2 / span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-items: start;
+  }
+}
+@media (min-width: 930px) {
+  .shield-agenda .shield-agenda-strip {
+    grid-template-rows: auto auto 1fr;
+    row-gap: 0;
+  }
+  .shield-agenda .shield-agenda-panels {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    grid-template-rows: subgrid;
+  }
+  .shield-agenda .shield-agenda-path {
+    grid-column: 2;
+    grid-row: 1 / span 3;
+  }
+  .shield-agenda .shield-agenda-garden {
+    display: grid;
+    grid-column: 3;
+    grid-row: 1 / span 3;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .shield-agenda .shield-agenda-garden picture {
+    grid-row: 1;
+    order: 0;
+    contain: size;
+    min-height: 0;
+  }
+  .shield-agenda .shield-agenda-garden img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .shield-agenda .shield-agenda-garden figcaption {
+    display: grid;
+    grid-row: 2 / span 2;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-items: start;
+    padding: 10px 11px 12px;
+    text-align: left;
+  }
+  .shield-agenda .shield-agenda-panel h3,
+  .shield-agenda .shield-agenda-garden h3 {
+    font-size: 1.12rem;
+    line-height: 1.16;
+    margin: 0 0 5px;
+  }
+}
+@media (max-width: 720px) {
+  .shield-agenda .shield-agenda-panel figcaption {
+    align-content: start;
+  }
+}
