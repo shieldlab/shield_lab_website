@@ -1,7 +1,7 @@
 (async()=>{
  const targets=[...document.querySelectorAll('[data-publication-catalog]')];if(!targets.length)return;
  try{
- const response=await fetch('publication-catalog.json',{cache:'no-cache'});if(!response.ok)throw Error('Catalog unavailable');const records=await response.json();
+ const response=await fetch('publication-catalog.json');if(!response.ok)throw Error('Catalog unavailable');const records=await response.json();
  for(const target of targets){const id=target.dataset.publicationCatalog,selected=records.filter(p=>id==='all'||p.memberIds.includes(id));const groups=new Map;selected.forEach(p=>{if(!groups.has(p.year))groups.set(p.year,[]);groups.get(p.year).push(p)});
  if(id==='all'){
  target.querySelectorAll('section[id^="year-"]').forEach(e=>e.remove());
