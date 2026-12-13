@@ -3,6 +3,8 @@ name: Publish SHIELD Lab to GitHub Pages
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: '17 10 * * *'
   workflow_dispatch:
 
 permissions:
@@ -21,6 +23,12 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Refresh submission deadlines
+        continue-on-error: ${{ github.event_name != 'schedule' }}
+        run: |
+          python3 -m venv "$RUNNER_TEMP/deadlines"
+          "$RUNNER_TEMP/deadlines/bin/pip" install PyYAML==6.0.2
+          "$RUNNER_TEMP/deadlines/bin/python" scripts/refresh-deadlines.py
       - name: Configure Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - name: Upload only the static site

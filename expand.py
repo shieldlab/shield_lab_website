@@ -1,7 +1,7 @@
 from pathlib import Path
 import re,json,html
 p=Path(__file__).parent/'dist'; old=(p/'index.html').read_text();basecss=(p/'style.css').read_text()
-head=old.split('<main>')[0];foot=old.split('</main>')[1];nav=[('index.html','Home'),('research.html','Research'),('publications.html','Publications'),('team.html','Team'),('news.html','News'),('resources.html','Resources'),('director.html','Director')]
+head=old.split('<main>')[0];foot=old.split('</main>')[1];nav=[('index.html','Home'),('research.html','Research'),('publications.html','Publications'),('team.html','Team'),('news.html','News'),('deadlines.html','Deadlines'),('resources.html','Resources'),('join.html','Join'),('director.html','Director')]
 head=re.sub(r'<div class="links" id="navigation">.*?</div>', '<div class="links" id="navigation">'+''.join(f'<a href="{u}">{n}</a>' for u,n in nav)+'</div>',head)
 head=head.replace('SHIELD Lab</title>','SHIELD Lab</title>')
 def page(name,body,title):

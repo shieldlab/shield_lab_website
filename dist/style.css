@@ -16,3 +16,10 @@
 header .links a[href="director.html"]{color:#70223b;background:#f6e8ee;box-shadow:0 0 0 4px #f6e8ee;border-radius:3px}
 header .links a[href="director.html"]:hover{color:#522037;background:#efd8e2;box-shadow:0 0 0 4px #efd8e2}
 header .links a[href="director.html"]:focus-visible{outline-offset:5px}
+
+/* Keep the full navigation on one line until the menu takes over. */
+@media(min-width:761px) and (max-width:1090px){
+header nav{flex-wrap:wrap;min-height:70px;padding:12px 22px;gap:12px}
+header .menu{display:block}
+header .links{display:none;width:100%;flex-wrap:wrap;gap:16px;padding:10px 0}
+header .links.open{display:flex}}

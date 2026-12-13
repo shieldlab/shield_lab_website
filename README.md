@@ -62,3 +62,11 @@ Those commands upload files to the named repository; run them only after confirm
 
 The ZIP omits the hidden Collaborations draft and its exclusive assets, unused original team portraits, internal research/evidence notes, cached bytecode, Git history and private preview hosting configuration. It contains no original CVs, syllabi or signed certificates. The ICTAI paper PDF already linked in the approved preview remains to preserve paper links. Existing site portraits, news photos, figures and logos are included for this website; the export does not grant separate redistribution rights.
 # shield_lab_website
+
+## Deadlines
+
+The navigation links to dist/deadlines.html. Keep the entire repository including .github/workflows/pages.yml. The existing Pages workflow refreshes the CCF Deadlines feed before deploying on main, on manual runs and daily at 10:17 UTC. The generated HTML is part of the Pages artifact only. It does not commit daily changes to main. A failed scheduled refresh leaves the prior deployment intact. Manual and push deployments can fall back to the checked-in dates. Inspect the feed date on the published page and the Actions log.
+
+Edit scripts/refresh-deadlines.py for venue groups and official schedule overrides. These override the corresponding conference editions, including their secondary tracks. Review official entries for extensions. Add journal calls directly to the calls list in dist/deadlines.html. Update the journal verification date after review. Directory membership does not guarantee a feed entry. Some dates or time zones in community entries may be inferred. Calendar reminders mark the listed calendar day, not a converted submission instant.
+
+To rebuild the included official dates locally, install PyYAML and run python3 scripts/refresh-deadlines.py --initial from the root. Omit --initial to fetch the community data as well. The embedded DATA block is generated. Keep both delimiter comments.

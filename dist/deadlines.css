@@ -1,0 +1,48 @@
+small,p,summary{color:#526779}
+small{display:block;font-size:14px}
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin:26px 0 12px}
+input,select{padding:12px;border:1px solid #bfcbd3;border-radius:7px;background:white;color:inherit;font:inherit;max-width:100%}
+input{flex:1;min-width:180px}
+article{display:grid;grid-template-columns:23% 26% 1fr 105px;align-items:center;gap:10px;border-bottom:1px solid #dde5e9;padding:18px;background:white}
+article a{font-weight:700}
+article>span{font-size:14px;color:#166054;background:#e7f4ef;border-radius:5px;padding:5px;text-align:center}
+article .soon{color:#842540;background:#fcebee}
+details{margin:20px 0}
+summary{cursor:pointer;font-weight:600}
+#list{border-top:3px solid #792344;margin-top:10px}
+#note{font-size:14px}
+h3{margin-bottom:4px}
+ @media(max-width:720px){article{grid-template-columns:1fr auto;padding:15px 10px}
+article div:nth-child(3){grid-column:1/-1}
+article>span{grid-area:1/2}
+article div:nth-child(2){grid-column:1/-1}
+select{flex:auto}
+}
+
+.tabs{display:flex;gap:10px;margin-top:24px}
+.tabs button{font:inherit;font-weight:600;padding:10px 15px;border:1px solid #792344;color:#792344;background:white;border-radius:6px;cursor:pointer}
+.tabs button[aria-pressed=true]{background:#792344;color:white}
+article div{min-width:0;overflow-wrap:anywhere}
+
+.deadlines{padding-bottom:48px}
+.deadlines .page-intro{max-width:none;padding-bottom:10px}
+.deadlines a{color:#76233f;text-decoration:underline;text-underline-offset:3px}
+.deadlines article a{font-weight:650}
+.deadlines article{line-height:1.5;padding:17px 10px}
+.deadlines article:nth-child(even){background:#faf8f9}
+.deadlines article small a{font-size:13px;font-weight:500}
+.deadlines .tabs{margin-top:16px;flex-wrap:wrap}
+.deadlines .filters{margin:16px 0}
+.deadlines input,.deadlines select{font-size:16px}
+.deadlines #note{color:#526779}
+.deadlines details{border-block:1px solid #e6dfe2;padding:14px 0}
+.deadlines summary{color:#76233f}
+.deadlines small{line-height:1.55}
+.deadlines [hidden]{display:none}
+.deadlines #note2{font-size:14px}
+.deadlines #list{border-top-color:#792344}
+@media(max-width:550px){.deadlines input{flex-basis:100%}.deadlines .tabs button{flex:1;padding:9px 6px;font-size:15px}}
+.deadlines .filters{padding:0;border:0}
+.deadlines article{border-top:0}
+.deadlines .page-intro h1{max-width:none}
+.deadlines .page-intro p{max-width:none}
